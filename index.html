@@ -1475,59 +1475,57 @@ const messages = [
 })();
 </script>
 <script>
-  
-    
-        $("#go").click(function () {
-    $("#intro").fadeOut(0);
-    $("#loader").fadeIn(1000);
+document.getElementById("go").addEventListener("click", function () {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("loader").style.display = "block";
     var i = 0;
+    var num = document.getElementById("num");
     var interval = setInterval(function () {
-        $("#num").text(i + "%");
+        num.textContent = i + "%";
         i += 1;
         if (i >= 100) {
             clearInterval(interval);
-            $("#loader").fadeOut(0);
-            $("#info").fadeIn(1000);
+            document.getElementById("loader").style.display = "none";
+            document.getElementById("info").style.display = "block";
         }
     }, 50);
 });
-$("#confirm").click(function () {
-    if ($("#name").val().length < 4)
-    {
-        $(".error").fadeIn(500);
-    } else {
-        $("#info").fadeOut(0);
-        $("#checking").fadeIn(1000);
-        var i = 0;
-        var interval = setInterval(function () {
-            i += 1;
-            $("#percentage").text(i + "%");
-            $("#fill").css("width", i + "%");
-            if (i == 50) {
-                i = 49;
-                setTimeout(function () {
-                    i = 50;
-                }, 1000);
-            }
-            if (i >= 100) {
-                clearInterval(interval);
-                $("#load").fadeOut(0);
-                $("#check").fadeIn(0);
-                setTimeout(function () {
-                    $("#checking").fadeOut(0);
-                    $("#share").fadeIn(1000);
-                    $("#getname").html($("#name").val());
-                }, 500);
-            }
-        }, 50);
+
+document.getElementById("confirm").addEventListener("click", function () {
+    var nameVal = document.getElementById("name").value;
+    if (nameVal.length < 4) {
+        document.querySelector(".error").style.display = "block";
+        return;
+    }
+    document.getElementById("info").style.display = "none";
+    document.getElementById("checking").style.display = "block";
+    var i = 0;
+    var interval = setInterval(function () {
+        i += 1;
+        document.getElementById("percentage").textContent = i + "%";
+        document.getElementById("fill").style.width = i + "%";
+        if (i == 50) {
+            i = 49;
+            setTimeout(function () { i = 50; }, 1000);
+        }
+        if (i >= 100) {
+            clearInterval(interval);
+            document.getElementById("load").style.display = "none";
+            document.getElementById("check").style.display = "inline";
+            setTimeout(function () {
+                document.getElementById("checking").style.display = "none";
+                document.getElementById("share").style.display = "block";
+                document.getElementById("getname").innerHTML = nameVal;
+            }, 500);
+        }
+    }, 50);
+});
+
+document.addEventListener("click", function () {
+    if (document.activeElement && document.activeElement.id === "name") {
+        document.querySelector(".error").style.display = "none";
     }
 });
-$(document).click(function () {
-    if ($("#name").is(":focus")) {
-        $(".error").fadeOut(500);
-    }
-});
-  
 </script>
 
 
