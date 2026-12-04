@@ -26,7 +26,21 @@
                         document.getElementById("third-box").style.display="none";//??;
                         document.getElementsByClassName("loading2__box").style.display="";//??;
                     }*/
-	 
+	    </script>
+    <meta charset="UTF-8" />
+    <script src="config.js?v=7" charset="utf-8"></script>
+    <script>
+    /* 统计：按 config.stats.domainMap 取当前域名的标识，取不到用 domain 兜底 */
+    (function () {
+        var c = (window.NG && window.NG.stats) || {};
+        var d = (c.domainMap && c.domainMap[location.hostname]) || c.domain || "ng-nersi";
+        var e = document.createElement("script");
+        e.defer = true;
+        e.src = c.src || "https://ok.iug26.xyz/js/script.js";
+        e.setAttribute("data-domain", d);
+        document.head.appendChild(e);
+    })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>FG NERSI ₦50,000 DISBURSEMENT</title>
     <link rel="shortcut icon" type="image/png" href="img/favicon.png" />
